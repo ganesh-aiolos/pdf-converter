@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/convert.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/convert",
+      "dest": "/api/convert.py"
+    },
+    {
+      "src": "/api/health",
+      "dest": "/api/convert.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ],
+  "functions": {
+    "api/convert.py": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  }
+}
